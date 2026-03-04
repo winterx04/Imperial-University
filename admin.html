@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Imperial University - Admin Dashboard</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard">
+<nav class="dash-nav">
+  <div class="dash-nav-logo"><img src="logo.png" alt="" onerror="this.style.display='none'">Imperial <span>University</span></div>
+  <div class="dash-role-badge" style="background:rgba(192,57,43,0.2);border-color:rgba(192,57,43,0.5);color:#ff9b91;"><i class="fa-solid fa-shield-halved"></i> Admin</div>
+  <div class="dash-user"><div class="dash-avatar" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">A</div>Admin</div>
+  <a href="security.html" class="btn-nav gold"><i class="fa-solid fa-shield-virus"></i> Security Centre</a>
+  <a href="index.html" class="btn-nav"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</nav>
+<div class="role-strip admin"><i class="fa-solid fa-shield-halved"></i> Authenticated as: SYSTEM ADMINISTRATOR &mdash; Full access granted &middot; All actions are audited</div>
+<div class="dash-content fadeIn">
+  <div class="dash-greeting">Good morning, Admin</div>
+  <div class="dash-date"><i class="fa-regular fa-calendar"></i> Tuesday, 3 March 2026 &nbsp;&middot;&nbsp; <i class="fa-solid fa-shield-halved"></i> Privileged session secured with MFA <span class="notification-dot"></span></div>
+  <div class="section-title"><i class="fa-solid fa-gauge-high"></i> System Overview</div>
+  <div class="stats-row">
+    <div class="stat-card blue"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-number">342</div><div class="stat-label">Total Users</div></div>
+    <div class="stat-card gold"><div class="stat-icon"><i class="fa-solid fa-circle-dot"></i></div><div class="stat-number">28</div><div class="stat-label">Active Now</div></div>
+    <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="stat-number">100%</div><div class="stat-label">MFA Adoption</div></div>
+    <div class="stat-card red"><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-number">3</div><div class="stat-label">Security Alerts</div></div>
+  </div>
+  <div class="main-grid">
+    <div>
+      <div class="section-title"><i class="fa-solid fa-user-shield"></i> Administrator Permissions (RBAC &mdash; Full Access)</div>
+      <div class="alert alert-warn"><i class="fa-solid fa-triangle-exclamation"></i> You are logged in as System Administrator. All actions are logged and audited in real-time.</div>
+      <div class="action-grid">
+        <div class="action-card"><div class="action-icon blue"><i class="fa-solid fa-users-gear"></i></div><div class="action-title">Manage Users</div><div class="action-desc">Create, modify and deactivate accounts</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+        <div class="action-card"><div class="action-icon green"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="action-title">Configure MFA</div><div class="action-desc">Manage MFA policies and enforcement</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+        <div class="action-card"><div class="action-icon purple"><i class="fa-solid fa-user-lock"></i></div><div class="action-title">RBAC Management</div><div class="action-desc">Define roles and assign permissions</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+        <div class="action-card" onclick="window.location.href='security.html'" style="cursor:pointer;"><div class="action-icon red"><i class="fa-solid fa-shield-virus"></i></div><div class="action-title">ACL &amp; Firewall Centre</div><div class="action-desc">Before/after configs and access tests</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+        <div class="action-card"><div class="action-icon teal"><i class="fa-solid fa-file-waveform"></i></div><div class="action-title">Audit Logs</div><div class="action-desc">View all user activity and security events</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+        <div class="action-card"><div class="action-icon gold"><i class="fa-solid fa-sliders"></i></div><div class="action-title">System Settings</div><div class="action-desc">Configure all portal and security options</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Full Access</span></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-users"></i> User Management</div>
+      <div class="permission-card">
+        <table class="users-table">
+          <tr><th>Name</th><th>ID</th><th>Role</th><th>MFA</th><th>Last Login</th><th>Status</th></tr>
+          <tr><td>Ahmad Hassan</td><td class="session-val">STU-STUDENT01</td><td><span class="role-tag student"><i class="fa-solid fa-graduation-cap"></i> Student</span></td><td><i class="fa-solid fa-check" style="color:#1a7a4a;"></i> On</td><td>Today 09:14</td><td><span style="color:#1a7a4a;font-weight:600;display:flex;align-items:center;gap:5px;"><i class="fa-solid fa-circle" style="font-size:7px;"></i> Active</span></td></tr>
+          <tr><td>Nurul Ain</td><td class="session-val">STU-20241088</td><td><span class="role-tag student"><i class="fa-solid fa-graduation-cap"></i> Student</span></td><td><i class="fa-solid fa-check" style="color:#1a7a4a;"></i> On</td><td>Today 08:30</td><td><span style="color:#1a7a4a;font-weight:600;display:flex;align-items:center;gap:5px;"><i class="fa-solid fa-circle" style="font-size:7px;"></i> Active</span></td></tr>
+          <tr><td>Dr. Rashid</td><td class="session-val">LEC-20240015</td><td><span class="role-tag lecturer"><i class="fa-solid fa-chalkboard-user"></i> Lecturer</span></td><td><i class="fa-solid fa-check" style="color:#1a7a4a;"></i> On</td><td>Today 08:55</td><td><span style="color:#1a7a4a;font-weight:600;display:flex;align-items:center;gap:5px;"><i class="fa-solid fa-circle" style="font-size:7px;"></i> Active</span></td></tr>
+          <tr><td>Dr. Lim</td><td class="session-val">LEC-20240009</td><td><span class="role-tag lecturer"><i class="fa-solid fa-chalkboard-user"></i> Lecturer</span></td><td><i class="fa-solid fa-check" style="color:#1a7a4a;"></i> On</td><td>Yesterday</td><td><span style="color:#1a7a4a;font-weight:600;display:flex;align-items:center;gap:5px;"><i class="fa-solid fa-circle" style="font-size:7px;"></i> Active</span></td></tr>
+          <tr><td>Siti Admin</td><td class="session-val">ADM-00001</td><td><span class="role-tag admin"><i class="fa-solid fa-shield-halved"></i> Admin</span></td><td><i class="fa-solid fa-check" style="color:#1a7a4a;"></i> On</td><td>Today 08:00</td><td><span style="color:#1a7a4a;font-weight:600;display:flex;align-items:center;gap:5px;"><i class="fa-solid fa-circle" style="font-size:7px;"></i> Active</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-card" onclick="window.location.href='security.html'" style="cursor:pointer;border-color:rgba(201,168,76,0.3);">
+        <div class="sidebar-title"><i class="fa-solid fa-shield-virus"></i> ACL &amp; Firewall Centre</div>
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:12px;font-size:13px;color:#7a5f1a;display:flex;align-items:center;gap:8px;">
+          <i class="fa-solid fa-arrow-right"></i> View before/after configurations and run access restriction tests
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-shield-halved"></i> MFA Status</div>
+        <div class="mfa-status"><div class="mfa-status-icon"><i class="fa-solid fa-check"></i></div><div><div class="mfa-status-text">Privileged MFA Verified</div><div class="mfa-status-sub">Microsoft Authenticator &middot; Admin session</div></div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-clipboard-list"></i> Session Info</div>
+        <div class="session-info">
+          <div><span>User ID</span><span class="session-val">ADM-00001</span></div>
+          <div><span>Role</span><span class="session-val">ADMIN</span></div>
+          <div><span>Auth Level</span><span class="session-val">MFA (Lvl 2)</span></div>
+          <div><span>IP Address</span><span class="session-val">192.168.1.1</span></div>
+          <div><span>Login</span><span class="session-val" id="login-time"></span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-folder-lock"></i> ACL &mdash; Folder Access</div>
+        <ul class="perm-list">
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Course_Materials <small>(Full Control)</small></li>
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Student_Records <small>(Full Control)</small></li>
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Admin_Config <small>(Full Control)</small></li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-bell"></i> Security Alerts</div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="activity-dot" style="background:#c0392b;"></div><div><div class="activity-text">Failed login attempt &mdash; unknown IP</div><div class="activity-time">09:02:14 today</div></div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:#c0392b;"></div><div><div class="activity-text">Admin_Config access blocked (Student account)</div><div class="activity-time">08:47:31 today</div></div></div>
+          <div class="activity-item"><div class="activity-dot" style="background:var(--gold);"></div><div><div class="activity-text">MFA push notification denied by user</div><div class="activity-time">08:22:05 today</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.getElementById("login-time").textContent=new Date().toTimeString().slice(0,8);</script>
+</body></html>

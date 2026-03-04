@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Imperial University - Security Centre</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  .tbtn{padding:8px 18px;border-radius:6px;border:none;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+  .fbtn{padding:6px 14px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+  #audit-log-box{background:var(--navy);border-radius:12px;max-height:560px;overflow-y:auto;padding:6px 0;}
+  .lr{display:flex;gap:10px;align-items:baseline;padding:7px 18px;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .lr:last-child{border-bottom:none;}
+  .lts{flex-shrink:0;font-size:10.5px;opacity:.85;font-family:"DM Mono",monospace;}
+  .lts.a{color:#5ddb95;}.lts.d{color:#ff7c6e;}
+  .lbadge{flex-shrink:0;display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:3px;font-size:9.5px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,0.07);}
+  .lbadge.fw{color:#e8c96a;}.lbadge.acl{color:#7eb8f7;}
+  .lv{flex-shrink:0;display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:10px;font-size:9.5px;font-weight:700;}
+  .lv.a{background:rgba(93,219,149,0.12);color:#5ddb95;}.lv.d{background:rgba(255,124,110,0.12);color:#ff7c6e;}
+  .lmsg{color:rgba(255,255,255,0.68);font-size:11px;line-height:1.55;font-family:"DM Mono",monospace;}
+</style>
+</head>
+<body class="dashboard">
+<nav class="dash-nav">
+  <div class="dash-nav-logo"><img src="logo.png" alt="" onerror="this.style.display='none'">Imperial <span>University</span></div>
+  <div class="dash-role-badge" style="background:rgba(192,57,43,0.2);border-color:rgba(192,57,43,0.5);color:#ff9b91;"><i class="fa-solid fa-shield-virus"></i> Security Centre</div>
+  <div class="dash-user"><div class="dash-avatar" style="background:linear-gradient(135deg,#c0392b,#e74c3c);">A</div>Admin</div>
+  <a href="admin.html" class="btn-nav"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+  <a href="index.html" class="btn-nav"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</nav>
+<div class="role-strip admin"><i class="fa-solid fa-shield-virus"></i> ACL &amp; Firewall Security Configuration &mdash; Admin Only &middot; All changes are audited</div>
+
+<div class="dash-content fadeIn" style="max-width:1100px;">
+  <div class="dash-greeting">ACL &amp; Firewall Security Centre</div>
+  <div class="dash-date"><i class="fa-regular fa-calendar"></i> Tuesday, 3 March 2026 &nbsp;&middot;&nbsp; <i class="fa-solid fa-code-compare"></i> Demonstrating before &amp; after access control configurations</div>
+
+  <div class="stats-row">
+    <div class="stat-card red"><div class="stat-icon"><i class="fa-solid fa-list-check"></i></div><div class="stat-number">6</div><div class="stat-label">Rules Configured</div></div>
+    <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-file-shield"></i></div><div class="stat-number">3</div><div class="stat-label">ACL Rules</div></div>
+    <div class="stat-card blue"><div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div><div class="stat-number">3</div><div class="stat-label">Firewall Rules</div></div>
+    <div class="stat-card gold"><div class="stat-icon"><i class="fa-solid fa-vial-circle-check"></i></div><div class="stat-number">7</div><div class="stat-label">Tests Passed</div></div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="section-title"><i class="fa-solid fa-code-compare"></i> Configuration View &mdash; Before &amp; After</div>
+  <div style="background:var(--navy);border-radius:12px;padding:24px;margin-bottom:20px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div style="color:white;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-table-list" style="color:var(--gold);"></i> ACL &amp; Firewall Rules</div>
+      <div style="display:flex;gap:8px;">
+        <button class="tbtn" id="btn-before" onclick="renderTable('before')" style="background:#c0392b;color:white;"><i class="fa-solid fa-triangle-exclamation"></i> Before (Insecure)</button>
+        <button class="tbtn" id="btn-after"  onclick="renderTable('after')"  style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);"><i class="fa-solid fa-circle-check"></i> After (Hardened)</button>
+      </div>
+    </div>
+    <div id="config-label" style="padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;border:1px solid rgba(192,57,43,0.3);display:flex;align-items:center;gap:8px;background:rgba(192,57,43,0.1);color:#8b2b22;">
+      <i class="fa-solid fa-triangle-exclamation"></i> BEFORE: Default insecure configuration &mdash; all resources wide open to all users
+    </div>
+    <div style="overflow-x:auto;border-radius:8px;background:white;">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead><tr style="background:rgba(10,22,40,0.04);">
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Type</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Resource / Port</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Who / Source</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Permission</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Status</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Risk</th>
+        </tr></thead>
+        <tbody id="rules-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="section-title"><i class="fa-solid fa-diagram-project"></i> Access Control Architecture</div>
+  <div style="background:white;border-radius:12px;padding:24px;border:1px solid var(--border);margin-bottom:20px;overflow-x:auto;">
+    <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:8px;text-align:center;min-width:600px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Users</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(30,77,140,0.08);border:1px solid rgba(30,77,140,0.2);border-radius:8px;padding:10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fa-solid fa-graduation-cap" style="color:var(--blue-accent);"></i> Student</div>
+          <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fa-solid fa-chalkboard-user" style="color:#7a5f1a;"></i> Lecturer</div>
+          <div style="background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.2);border-radius:8px;padding:10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fa-solid fa-shield-halved" style="color:#c0392b;"></i> Admin</div>
+          <div style="background:#f0ede8;border:1px dashed #ccc;border-radius:8px;padding:10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fa-solid fa-globe" style="color:#888;"></i> External</div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:var(--gold);"><i class="fa-solid fa-arrow-right"></i></div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Firewall</div>
+        <div style="background:var(--navy);border-radius:10px;padding:16px 12px;color:white;">
+          <div style="font-size:22px;margin-bottom:6px;"><i class="fa-solid fa-fire-flame-curved" style="color:#ff6b35;"></i></div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">IP Filtering Rules</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.9;text-align:left;">
+            <i class="fa-solid fa-lock" style="color:#5ddb95;width:14px;"></i> Port 8080 &rarr; Admin IP only<br>
+            <i class="fa-solid fa-lock" style="color:#5ddb95;width:14px;"></i> Port 3306 &rarr; App server only<br>
+            <i class="fa-solid fa-lock" style="color:#5ddb95;width:14px;"></i> Port 22 &rarr; VPN only<br>
+            <i class="fa-solid fa-ban"  style="color:#ff7c6e;width:14px;"></i> External &rarr; BLOCK ALL
+          </div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:var(--gold);"><i class="fa-solid fa-arrow-right"></i></div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Resources (ACL)</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(26,122,74,0.07);border:1px solid rgba(26,122,74,0.2);border-radius:8px;padding:10px;font-size:12px;"><i class="fa-solid fa-folder-open" style="color:var(--green);"></i> Course_Materials<br><span style="color:var(--text-muted);font-size:11px;">Student:R / Lecturer:Modify / Admin:Full</span></div>
+          <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:10px;font-size:12px;"><i class="fa-solid fa-folder-open" style="color:#7a5f1a;"></i> Student_Records<br><span style="color:var(--text-muted);font-size:11px;">Student:None / Lecturer:R / Admin:Full</span></div>
+          <div style="background:rgba(192,57,43,0.07);border:1px solid rgba(192,57,43,0.2);border-radius:8px;padding:10px;font-size:12px;"><i class="fa-solid fa-folder-lock" style="color:#c0392b;"></i> Admin_Config<br><span style="color:var(--text-muted);font-size:11px;">Student:None / Lecturer:None / Admin:Full</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESS TESTING -->
+  <div class="section-title"><i class="fa-solid fa-flask-vial"></i> Access Restriction Testing</div>
+  <div style="background:white;border-radius:12px;padding:24px;border:1px solid var(--border);margin-bottom:20px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <div style="font-size:15px;font-weight:600;color:var(--navy);margin-bottom:2px;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-vial-circle-check" style="color:var(--green);"></i> Security Control Testing</div>
+        <div style="font-size:13px;color:var(--text-muted);">Simulated tests confirming access restrictions are enforced after hardening</div>
+      </div>
+      <button onclick="runTests(this)" style="padding:10px 20px;background:var(--navy);color:white;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-play"></i> Run Access Tests
+      </button>
+    </div>
+    <div id="test-banner" style="display:none;align-items:center;gap:12px;background:rgba(26,122,74,0.08);border:1px solid rgba(26,122,74,0.25);border-radius:8px;padding:12px 16px;margin-bottom:14px;">
+      <i class="fa-solid fa-circle-check" style="font-size:22px;color:#1a7a4a;"></i>
+      <div><div style="font-weight:700;color:#1a5c38;font-size:14px;">All 7 security tests passed!</div><div style="font-size:12px;color:var(--text-muted);">Unauthorized access attempts were successfully blocked after ACL &amp; firewall hardening.</div></div>
+    </div>
+    <div style="overflow-x:auto;border-radius:8px;border:1px solid var(--border);">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead><tr style="background:rgba(10,22,40,0.04);">
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Who</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Action Attempted</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Before</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">After</th>
+          <th style="text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">Result</th>
+        </tr></thead>
+        <tbody id="test-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AUDIT LOG -->
+  <div class="section-title"><i class="fa-solid fa-terminal"></i> Firewall &amp; ACL Audit Log</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fbtn" id="lf-all"      onclick="filterLog('all')"      style="background:var(--navy);color:white;border-color:rgba(255,255,255,0.2);"><i class="fa-solid fa-list"></i> All Events</button>
+      <button class="fbtn" id="lf-allow"    onclick="filterLog('allow')"    style="background:rgba(26,122,74,0.12);color:#1a7a4a;border-color:rgba(26,122,74,0.35);"><i class="fa-solid fa-circle-check"></i> Allow</button>
+      <button class="fbtn" id="lf-deny"     onclick="filterLog('deny')"     style="background:rgba(192,57,43,0.12);color:#c0392b;border-color:rgba(192,57,43,0.35);"><i class="fa-solid fa-ban"></i> Deny</button>
+      <button class="fbtn" id="lf-firewall" onclick="filterLog('firewall')" style="background:rgba(201,168,76,0.12);color:#7a5f1a;border-color:rgba(201,168,76,0.35);"><i class="fa-solid fa-fire-flame-curved"></i> Firewall</button>
+      <button class="fbtn" id="lf-acl"      onclick="filterLog('acl')"      style="background:rgba(30,77,140,0.12);color:#1e4d8c;border-color:rgba(30,77,140,0.35);"><i class="fa-solid fa-folder-lock"></i> ACL</button>
+    </div>
+    <div id="log-count" style="font-size:11px;color:rgba(255,255,255,0.45);font-family:'DM Mono',monospace;background:rgba(255,255,255,0.06);padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);"></div>
+  </div>
+  <div id="audit-log-box"></div>
+
+</div>
+
+<script>
+var rules = {
+  before: [
+    {type:'ACL',      target:'Course_Materials',    subject:'All Users',             perm:'Full Control',   status:'INSECURE', risk:'high'},
+    {type:'ACL',      target:'Student_Records',      subject:'All Users',             perm:'Read/Write',     status:'INSECURE', risk:'high'},
+    {type:'ACL',      target:'Admin_Config',         subject:'All Users',             perm:'Read/Write',     status:'INSECURE', risk:'critical'},
+    {type:'Firewall', target:'Admin Panel (8080)',   subject:'Any IP (unrestricted)', perm:'ALLOW ALL',      status:'INSECURE', risk:'critical'},
+    {type:'Firewall', target:'Database (3306)',      subject:'Any IP (unrestricted)', perm:'ALLOW ALL',      status:'INSECURE', risk:'high'},
+    {type:'Firewall', target:'SSH (Port 22)',        subject:'Any IP (unrestricted)', perm:'ALLOW ALL',      status:'INSECURE', risk:'high'}
+  ],
+  after: [
+    {type:'ACL',      target:'Course_Materials',    subject:'Student:Read | Lecturer:Modify | Admin:Full', perm:'Role-Based',     status:'SECURE', risk:'none'},
+    {type:'ACL',      target:'Student_Records',      subject:'Student:None | Lecturer:Read | Admin:Full',  perm:'Role-Based',     status:'SECURE', risk:'none'},
+    {type:'ACL',      target:'Admin_Config',         subject:'Admin Only: Full Control',                   perm:'Restricted',     status:'SECURE', risk:'none'},
+    {type:'Firewall', target:'Admin Panel (8080)',   subject:'192.168.1.1 (Admin IP only)',                perm:'DENY all others',status:'SECURE', risk:'none'},
+    {type:'Firewall', target:'Database (3306)',      subject:'192.168.1.50 (App server only)',             perm:'DENY all others',status:'SECURE', risk:'none'},
+    {type:'Firewall', target:'SSH (Port 22)',        subject:'10.0.0.0/24 (VPN subnet only)',              perm:'DENY all others',status:'SECURE', risk:'none'}
+  ]
+};
+
+var tests = [
+  {who:'Student (student@imperial.com)', action:'Access Admin_Config folder',     before:'ALLOWED', after:'DENIED'},
+  {who:'Student (student@imperial.com)', action:'Edit Student_Records',           before:'ALLOWED', after:'DENIED'},
+  {who:'Lecturer',                       action:'Modify Course_Materials',        before:'ALLOWED', after:'ALLOWED'},
+  {who:'Lecturer',                       action:'Access Admin_Config folder',     before:'ALLOWED', after:'DENIED'},
+  {who:'External IP',                    action:'Connect to Port 8080 (Admin)',   before:'ALLOWED', after:'DENIED'},
+  {who:'External IP',                    action:'Connect to Port 3306 (DB)',      before:'ALLOWED', after:'DENIED'},
+  {who:'Admin (192.168.1.1)',            action:'Access Admin Panel (Port 8080)', before:'ALLOWED', after:'ALLOWED'}
+];
+
+var LOGS = [
+  {ts:'2026-03-03 09:42:17', t:'ACL',      v:'ALLOW', m:'User: ADM-00001 (admin@imperial.com) &rarr; Admin_Config &mdash; Permission: Full Control &mdash; Action: Modified firewall ruleset v2.3'},
+  {ts:'2026-03-03 09:38:52', t:'FIREWALL', v:'DENY',  m:'SRC: 185.234.219.4 &rarr; Port 22 (SSH) &mdash; Reason: IP not in VPN subnet 10.0.0.0/24 &mdash; Connection terminated at perimeter'},
+  {ts:'2026-03-03 09:35:11', t:'FIREWALL', v:'DENY',  m:'SRC: 91.108.56.179 &rarr; Port 8080 (Admin Panel) &mdash; Reason: Not in admin whitelist (192.168.1.1) &mdash; Auto-blocked, alert raised'},
+  {ts:'2026-03-03 09:33:04', t:'ACL',      v:'ALLOW', m:'User: LEC-20240015 (lecturer@imperial.com) &rarr; Student_Records &mdash; Permission: Read &mdash; Module: CS301 class list'},
+  {ts:'2026-03-03 09:30:47', t:'ACL',      v:'DENY',  m:'User: STU-20241088 (nurul@imperial.com) &rarr; Admin_Config &mdash; Reason: Student role has no access &mdash; Incident logged to SIEM'},
+  {ts:'2026-03-03 09:28:22', t:'FIREWALL', v:'ALLOW', m:'SRC: 192.168.1.210 (lecturer LAN) &rarr; Port 443 (HTTPS) &mdash; Session token issued &mdash; MFA TOTP verified successfully'},
+  {ts:'2026-03-03 09:25:09', t:'ACL',      v:'DENY',  m:'User: STU-20241088 (nurul@imperial.com) &rarr; Student_Records &mdash; Reason: Cannot access other student records &mdash; Student role'},
+  {ts:'2026-03-03 09:22:33', t:'FIREWALL', v:'DENY',  m:'SRC: 203.127.44.21 &rarr; Port 3306 (MySQL DB) &mdash; Reason: External IP blocked &mdash; DB accessible only from 192.168.1.50'},
+  {ts:'2026-03-03 09:19:58', t:'ACL',      v:'ALLOW', m:'User: LEC-20240015 (lecturer@imperial.com) &rarr; Course_Materials &mdash; Permission: Modify &mdash; Uploaded: CS301_Week9_Lecture.pdf (4.2 MB)'},
+  {ts:'2026-03-03 09:17:41', t:'FIREWALL', v:'DENY',  m:'SRC: 103.55.12.9 &rarr; Port 22 (SSH) &mdash; Reason: Not in VPN 10.0.0.0/24 &mdash; Connection reset by firewall rule FW-003'},
+  {ts:'2026-03-03 09:14:33', t:'ACL',      v:'ALLOW', m:'User: STU-STUDENT01 (student@imperial.com) &rarr; Course_Materials &mdash; Permission: Read &mdash; Accessed IS204 Week 7 lecture slides'},
+  {ts:'2026-03-03 09:12:06', t:'ACL',      v:'DENY',  m:'User: STU-STUDENT01 (student@imperial.com) &rarr; Student_Records &mdash; Reason: Student role restricted from accessing other records'},
+  {ts:'2026-03-03 09:09:44', t:'FIREWALL', v:'ALLOW', m:'SRC: 192.168.1.105 (student LAN) &rarr; Port 443 (HTTPS) &mdash; Access granted &mdash; Session authenticated via MFA TOTP'},
+  {ts:'2026-03-03 09:07:19', t:'FIREWALL', v:'DENY',  m:'SRC: 77.88.55.60 &rarr; Port 8080 (Admin Panel) &mdash; Reason: External IP &mdash; Admin panel restricted to 192.168.1.1 only'},
+  {ts:'2026-03-03 09:04:52', t:'ACL',      v:'DENY',  m:'User: STU-STUDENT01 (student@imperial.com) &rarr; Admin_Config &mdash; Reason: Student role &mdash; 1st violation today, access denied'},
+  {ts:'2026-03-03 09:02:14', t:'FIREWALL', v:'DENY',  m:'SRC: 203.127.44.21 &rarr; Port 8080 (Admin Panel) &mdash; Reason: IP not whitelisted &mdash; Threat Intel: known vulnerability scanner'},
+  {ts:'2026-03-03 09:02:14', t:'ACL',      v:'DENY',  m:'User: STU-STUDENT01 (student@imperial.com) &rarr; Admin_Config &mdash; Reason: Student role, no access &mdash; 2nd attempt within 3 minutes'},
+  {ts:'2026-03-03 08:58:37', t:'ACL',      v:'ALLOW', m:'User: ADM-00001 (admin@imperial.com) &rarr; Student_Records &mdash; Permission: Full Control &mdash; Bulk export for semester audit report'},
+  {ts:'2026-03-03 08:55:10', t:'ACL',      v:'ALLOW', m:'User: LEC-20240015 (lecturer@imperial.com) &rarr; Course_Materials &mdash; Permission: Modify &mdash; Published IS204 Lab 4 assignment brief'},
+  {ts:'2026-03-03 08:52:44', t:'FIREWALL', v:'DENY',  m:'SRC: 45.142.212.100 &rarr; Port 3306 (MySQL DB) &mdash; Reason: Automated port scan detected &mdash; IP rate-limited for 24 hours'},
+  {ts:'2026-03-03 08:49:58', t:'ACL',      v:'DENY',  m:'User: LEC-20240009 (lim@imperial.com) &rarr; Admin_Config &mdash; Reason: Lecturer role &mdash; Admin_Config restricted to Admin role only'},
+  {ts:'2026-03-03 08:47:31', t:'ACL',      v:'DENY',  m:'User: STU-20241088 (nurul@imperial.com) &rarr; Student_Records &mdash; Reason: Student role, read restricted &mdash; Audit flag raised in SIEM'},
+  {ts:'2026-03-03 08:44:03', t:'FIREWALL', v:'ALLOW', m:'SRC: 192.168.1.1 &rarr; Port 8080 (Admin Panel) &mdash; Admin IP whitelisted &mdash; Privileged session authenticated via TOTP MFA'},
+  {ts:'2026-03-03 08:41:29', t:'ACL',      v:'ALLOW', m:'User: LEC-20240009 (lim@imperial.com) &rarr; Student_Records &mdash; Permission: Read &mdash; Accessed IS204 attendance and participation records'},
+  {ts:'2026-03-03 08:38:55', t:'FIREWALL', v:'DENY',  m:'SRC: 198.51.100.7 &rarr; Port 22 (SSH) &mdash; Reason: Brute-force detected (5 failed auth attempts) &mdash; IP auto-banned for 48 hours'},
+  {ts:'2026-03-03 08:36:12', t:'ACL',      v:'ALLOW', m:'User: ADM-00001 (admin@imperial.com) &rarr; Course_Materials &mdash; Permission: Full Control &mdash; Removed outdated Semester 1 2024 archive'},
+  {ts:'2026-03-03 08:33:40', t:'FIREWALL', v:'DENY',  m:'SRC: 103.55.12.9 &rarr; Port 3306 (MySQL DB) &mdash; Reason: External IP blocked &mdash; Database port allows only 192.168.1.50 (app server)'},
+  {ts:'2026-03-03 08:30:00', t:'ACL',      v:'ALLOW', m:'User: ADM-00001 (admin@imperial.com) &rarr; Admin_Config &mdash; Permission: Full Control &mdash; Updated MFA enforcement policy to require TOTP'},
+  {ts:'2026-03-03 08:26:18', t:'FIREWALL', v:'DENY',  m:'SRC: 5.188.86.172 &rarr; Port 8080 (Admin Panel) &mdash; Reason: External IP &mdash; Geo-block triggered: non-MY origin, auto-flagged'},
+  {ts:'2026-03-03 08:22:05', t:'FIREWALL', v:'DENY',  m:'SRC: 185.220.101.3 &rarr; Port 22 (SSH) &mdash; Reason: Not in VPN subnet &mdash; Threat Intel: known Tor exit node, permanently blocked'},
+  {ts:'2026-03-03 08:18:44', t:'ACL',      v:'ALLOW', m:'User: LEC-20240015 (lecturer@imperial.com) &rarr; Course_Materials &mdash; Permission: Read &mdash; Pre-class material review for CS301 tutorial'},
+  {ts:'2026-03-03 08:15:29', t:'FIREWALL', v:'ALLOW', m:'SRC: 192.168.1.50 &rarr; Port 3306 (MySQL DB) &mdash; App server whitelisted &mdash; Routine DB connection pool initialised at boot'},
+  {ts:'2026-03-03 08:12:07', t:'ACL',      v:'DENY',  m:'User: STU-20241088 (nurul@imperial.com) &rarr; Admin_Config &mdash; Reason: Student role &mdash; 3rd violation today, high-risk alert triggered'},
+  {ts:'2026-03-03 08:09:51', t:'FIREWALL', v:'DENY',  m:'SRC: 91.108.4.200 &rarr; Port 3306 (MySQL DB) &mdash; Reason: External IP blocked &mdash; Database accessible only from approved app server'},
+  {ts:'2026-03-03 08:06:33', t:'ACL',      v:'ALLOW', m:'User: ADM-00001 (admin@imperial.com) &rarr; Student_Records &mdash; Permission: Full Control &mdash; Pre-session MFA audit and integrity check'},
+  {ts:'2026-03-03 08:03:17', t:'FIREWALL', v:'DENY',  m:'SRC: 62.210.180.45 &rarr; Port 8080 (Admin Panel) &mdash; Reason: IP not whitelisted &mdash; 3rd attempt from this subnet, flagged for review'},
+  {ts:'2026-03-03 08:00:00', t:'FIREWALL', v:'ALLOW', m:'SRC: 192.168.1.1 &rarr; Port 8080 (Admin Panel) &mdash; Admin session started &mdash; MFA TOTP verified &mdash; Portal system boot complete'}
+];
+
+var rc = {none:'#1a7a4a', high:'#c0392b', critical:'#7d1a10'};
+var rb = {none:'rgba(26,122,74,0.1)', high:'rgba(192,57,43,0.1)', critical:'rgba(125,26,16,0.15)'};
+
+function renderTable(state) {
+  var isB = state === 'before';
+  var bBefore = isB ? '#c0392b' : 'rgba(255,255,255,0.08)';
+  var cBefore = isB ? 'white'   : 'rgba(255,255,255,0.6)';
+  var bAfter  = isB ? 'rgba(255,255,255,0.08)' : '#1a7a4a';
+  var cAfter  = isB ? 'rgba(255,255,255,0.6)'  : 'white';
+  var base = 'padding:8px 18px;border-radius:6px;border:none;cursor:pointer;font-family:DM Sans,sans-serif;font-size:13px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:7px;';
+  document.getElementById('btn-before').style.cssText = base + 'background:' + bBefore + ';color:' + cBefore;
+  document.getElementById('btn-after').style.cssText  = base + 'background:' + bAfter  + ';color:' + cAfter;
+  var lbl = document.getElementById('config-label');
+  if (isB) {
+    lbl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> BEFORE: Default insecure configuration &mdash; all resources wide open to all users';
+    lbl.style.cssText = 'padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;border:1px solid rgba(192,57,43,0.3);display:flex;align-items:center;gap:8px;background:rgba(192,57,43,0.1);color:#8b2b22;';
+  } else {
+    lbl.innerHTML = '<i class="fa-solid fa-circle-check"></i> AFTER: Hardened configuration &mdash; access restricted by role &amp; IP address';
+    lbl.style.cssText = 'padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;border:1px solid rgba(26,122,74,0.3);display:flex;align-items:center;gap:8px;background:rgba(26,122,74,0.1);color:#1a5c38;';
+  }
+  var rows = '';
+  for (var i = 0; i < rules[state].length; i++) {
+    var r = rules[state][i];
+    var isACL = r.type === 'ACL';
+    var tBg  = isACL ? 'rgba(30,77,140,0.1)'   : 'rgba(201,168,76,0.12)';
+    var tClr = isACL ? '#1e4d8c'                : '#7a5f1a';
+    var tIco = isACL ? 'fa-folder-lock'          : 'fa-fire-flame-curved';
+    var isOk = r.status === 'SECURE';
+    var sBg  = isOk ? 'rgba(26,122,74,0.1)'     : 'rgba(192,57,43,0.1)';
+    var sClr = isOk ? '#1a7a4a'                  : '#c0392b';
+    var sIco = isOk ? 'fa-lock'                  : 'fa-lock-open';
+    var noRisk = r.risk === 'none';
+    rows += '<tr style="border-bottom:1px solid var(--border);">';
+    rows += '<td style="padding:11px 12px;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;background:' + tBg + ';color:' + tClr + ';"><i class="fa-solid ' + tIco + '"></i>' + r.type + '</span></td>';
+    rows += '<td style="padding:11px 12px;font-size:13px;font-weight:600;color:var(--navy);">' + r.target + '</td>';
+    rows += '<td style="padding:11px 12px;font-size:12px;color:var(--text-muted);">' + r.subject + '</td>';
+    rows += '<td style="padding:11px 12px;font-size:13px;">' + r.perm + '</td>';
+    rows += '<td style="padding:11px 12px;"><span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:' + sBg + ';color:' + sClr + ';"><i class="fa-solid ' + sIco + '"></i>' + r.status + '</span></td>';
+    rows += '<td style="padding:11px 12px;"><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;background:' + rb[r.risk] + ';color:' + rc[r.risk] + ';"><i class="fa-solid ' + (noRisk ? 'fa-check' : 'fa-triangle-exclamation') + '"></i>' + (noRisk ? 'None' : r.risk.toUpperCase()) + '</span></td>';
+    rows += '</tr>';
+  }
+  document.getElementById('rules-tbody').innerHTML = rows;
+}
+
+function buildTestRow(r, state) {
+  var danger = r.before === 'ALLOWED' && r.after === 'DENIED';
+  var bClr = danger ? '#c0392b' : '#1a7a4a';
+  var bIco = danger ? 'fa-unlock' : 'fa-lock';
+  var aIco = r.after === 'DENIED' ? 'fa-ban' : 'fa-circle-check';
+  var res = state === 'pending'
+    ? '<i class="fa-solid fa-spinner fa-spin" style="color:var(--text-muted);"></i>'
+    : '<i class="fa-solid fa-circle-check" style="color:#1a7a4a;font-size:14px;"></i> <span style="color:#1a7a4a;font-weight:700;font-size:13px;">PASS</span>';
+  return '<tr style="border-bottom:1px solid var(--border);">'
+    + '<td style="padding:10px 12px;font-size:13px;color:var(--navy);font-weight:500;">' + r.who + '</td>'
+    + '<td style="padding:10px 12px;font-size:13px;">' + r.action + '</td>'
+    + '<td style="padding:10px 12px;font-size:13px;color:' + bClr + ';"><i class="fa-solid ' + bIco + '"></i> ' + r.before + '</td>'
+    + '<td style="padding:10px 12px;font-size:13px;color:#1a7a4a;"><i class="fa-solid ' + aIco + '"></i> ' + r.after + '</td>'
+    + '<td style="padding:10px 12px;">' + res + '</td>'
+    + '</tr>';
+}
+
+function initTable() {
+  var rows = '';
+  for (var i = 0; i < tests.length; i++) {
+    var r = tests[i];
+    var danger = r.before === 'ALLOWED' && r.after === 'DENIED';
+    var bClr = danger ? '#c0392b' : '#1a7a4a';
+    var bIco = danger ? 'fa-unlock' : 'fa-lock';
+    var aIco = r.after === 'DENIED' ? 'fa-ban' : 'fa-circle-check';
+    rows += '<tr style="border-bottom:1px solid var(--border);">'
+      + '<td style="padding:10px 12px;font-size:13px;color:var(--navy);font-weight:500;">' + r.who + '</td>'
+      + '<td style="padding:10px 12px;font-size:13px;">' + r.action + '</td>'
+      + '<td style="padding:10px 12px;font-size:13px;color:' + bClr + ';"><i class="fa-solid ' + bIco + '"></i> ' + r.before + '</td>'
+      + '<td style="padding:10px 12px;font-size:13px;color:#1a7a4a;"><i class="fa-solid ' + aIco + '"></i> ' + r.after + '</td>'
+      + '<td style="padding:10px 12px;font-size:13px;color:var(--text-muted);"><i class="fa-solid fa-minus"></i> Click Run</td>'
+      + '</tr>';
+  }
+  document.getElementById('test-tbody').innerHTML = rows;
+}
+
+function runTests(btn) {
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running tests...';
+  btn.disabled = true;
+  var pending = '';
+  for (var i = 0; i < tests.length; i++) pending += buildTestRow(tests[i], 'pending');
+  document.getElementById('test-tbody').innerHTML = pending;
+  setTimeout(function() {
+    var done = '';
+    for (var j = 0; j < tests.length; j++) done += buildTestRow(tests[j], 'done');
+    document.getElementById('test-tbody').innerHTML = done;
+    btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> All 7 Tests Passed';
+    btn.style.background = '#1a7a4a';
+    document.getElementById('test-banner').style.display = 'flex';
+    setTimeout(function() {
+      btn.innerHTML = '<i class="fa-solid fa-play"></i> Run Access Tests';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }, 2000);
+}
+
+var curFilter = 'all';
+var FB = 'padding:6px 14px;border-radius:6px;border:1px solid;cursor:pointer;font-family:DM Sans,sans-serif;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .2s;';
+var FS = {
+  all:      {on:'background:white;color:var(--navy);border-color:rgba(255,255,255,0.3);',           off:'background:var(--navy);color:white;border-color:rgba(255,255,255,0.2);'},
+  allow:    {on:'background:#1a7a4a;color:white;border-color:#1a7a4a;',                              off:'background:rgba(26,122,74,0.12);color:#1a7a4a;border-color:rgba(26,122,74,0.35);'},
+  deny:     {on:'background:#c0392b;color:white;border-color:#c0392b;',                              off:'background:rgba(192,57,43,0.12);color:#c0392b;border-color:rgba(192,57,43,0.35);'},
+  firewall: {on:'background:#c9a84c;color:var(--navy);border-color:#c9a84c;',                       off:'background:rgba(201,168,76,0.12);color:#7a5f1a;border-color:rgba(201,168,76,0.35);'},
+  acl:      {on:'background:#1e4d8c;color:white;border-color:#1e4d8c;',                              off:'background:rgba(30,77,140,0.12);color:#1e4d8c;border-color:rgba(30,77,140,0.35);'}
+};
+
+function filterLog(type) {
+  curFilter = type;
+  var keys = ['all','allow','deny','firewall','acl'];
+  for (var i = 0; i < keys.length; i++) {
+    var el = document.getElementById('lf-' + keys[i]);
+    if (el) el.style.cssText = FB + (keys[i] === type ? FS[keys[i]].on : FS[keys[i]].off);
+  }
+  renderLog();
+}
+
+function renderLog() {
+  var filtered = [];
+  for (var i = 0; i < LOGS.length; i++) {
+    var e = LOGS[i];
+    if (curFilter === 'all')      { filtered.push(e); continue; }
+    if (curFilter === 'allow'    && e.v === 'ALLOW')    { filtered.push(e); continue; }
+    if (curFilter === 'deny'     && e.v === 'DENY')     { filtered.push(e); continue; }
+    if (curFilter === 'firewall' && e.t === 'FIREWALL') { filtered.push(e); continue; }
+    if (curFilter === 'acl'      && e.t === 'ACL')      { filtered.push(e); continue; }
+  }
+  document.getElementById('log-count').textContent = filtered.length + ' / ' + LOGS.length + ' events';
+  var html = '';
+  for (var j = 0; j < filtered.length; j++) {
+    var f = filtered[j];
+    var ok   = f.v === 'ALLOW';
+    var isFW = f.t === 'FIREWALL';
+    var tIco = isFW ? 'fa-fire-flame-curved' : 'fa-folder-lock';
+    var vIco = ok   ? 'fa-circle-check'      : 'fa-ban';
+    html += '<div class="lr">';
+    html += '<span class="lts ' + (ok ? 'a' : 'd') + '">[' + f.ts + ']</span>';
+    html += '<span class="lbadge ' + (isFW ? 'fw' : 'acl') + '"><i class="fa-solid ' + tIco + '" style="font-size:8px;"></i>' + f.t + '</span>';
+    html += '<span class="lv ' + (ok ? 'a' : 'd') + '"><i class="fa-solid ' + vIco + '" style="font-size:8px;"></i>' + f.v + '</span>';
+    html += '<span class="lmsg">' + f.m + '</span>';
+    html += '</div>';
+  }
+  document.getElementById('audit-log-box').innerHTML = html;
+}
+
+renderTable('before');
+initTable();
+renderLog();
+</script>
+</body>
+</html>

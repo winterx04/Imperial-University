@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Imperial University - Lecturer Dashboard</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard">
+<nav class="dash-nav">
+  <div class="dash-nav-logo"><img src="logo.png" alt="" onerror="this.style.display='none'">Imperial <span>University</span></div>
+  <div class="dash-role-badge" style="background:rgba(201,168,76,0.2);border-color:rgba(201,168,76,0.5);color:#e8c96a;"><i class="fa-solid fa-chalkboard-user"></i> Lecturer</div>
+  <div class="dash-user"><div class="dash-avatar">LEC</div>Lecturer</div>
+  <a href="index.html" class="btn-nav"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</nav>
+<div class="role-strip lecturer"><i class="fa-solid fa-chalkboard-user"></i> Authenticated as: LECTURER ROLE &mdash; Elevated academic access via RBAC</div>
+<div class="dash-content fadeIn">
+  <div class="dash-greeting">Good morning, Lecturer</div>
+  <div class="dash-date"><i class="fa-regular fa-calendar"></i> Tuesday, 3 March 2026 &nbsp;&middot;&nbsp; <i class="fa-solid fa-shield-halved"></i> Session secured with MFA</div>
+  <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Your Overview</div>
+  <div class="stats-row">
+    <div class="stat-card blue"><div class="stat-icon"><i class="fa-solid fa-book"></i></div><div class="stat-number">3</div><div class="stat-label">Modules Teaching</div></div>
+    <div class="stat-card gold"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-number">87</div><div class="stat-label">Total Students</div></div>
+    <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="stat-number">12</div><div class="stat-label">Pending to Grade</div></div>
+    <div class="stat-card red"><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div><div class="stat-number">2</div><div class="stat-label">Upcoming Classes</div></div>
+  </div>
+  <div class="main-grid">
+    <div>
+      <div class="section-title"><i class="fa-solid fa-lock"></i> Your Access Permissions (RBAC)</div>
+      <div class="access-denied-banner">
+        <div class="ad-icon"><i class="fa-solid fa-ban"></i></div>
+        <div><div class="ad-title">System Administration Restricted</div><div class="ad-msg">User management and system configuration require Admin role. Your elevated academic access is logged for audit.</div></div>
+      </div>
+      <div class="action-grid">
+        <div class="action-card"><div class="action-icon blue"><i class="fa-solid fa-upload"></i></div><div class="action-title">Upload Materials</div><div class="action-desc">Publish lecture notes and resources</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card"><div class="action-icon gold"><i class="fa-solid fa-pen-to-square"></i></div><div class="action-title">Edit &amp; Post Grades</div><div class="action-desc">Enter and modify student grades</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card"><div class="action-icon green"><i class="fa-solid fa-address-book"></i></div><div class="action-title">View Student Records</div><div class="action-desc">Access academic records for your modules</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card"><div class="action-icon teal"><i class="fa-solid fa-file-lines"></i></div><div class="action-title">Generate Reports</div><div class="action-desc">Export class performance analytics</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card disabled"><div class="action-icon grey"><i class="fa-solid fa-users-gear"></i></div><div class="action-title">Manage Users</div><div class="action-desc">Add, remove or modify accounts</div><span class="action-badge badge-denied"><i class="fa-solid fa-xmark"></i> Access Denied</span></div>
+        <div class="action-card disabled"><div class="action-icon grey"><i class="fa-solid fa-gear"></i></div><div class="action-title">System Settings</div><div class="action-desc">Configure portal and security settings</div><span class="action-badge badge-denied"><i class="fa-solid fa-xmark"></i> Access Denied</span></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-list-check"></i> Recent Submissions to Grade</div>
+      <div class="permission-card">
+        <table class="users-table">
+          <tr><th>Student</th><th>Module</th><th>Assignment</th><th>Submitted</th><th>Status</th></tr>
+          <tr><td>Ahmad Hassan</td><td>CS301</td><td>Assignment 2</td><td>Yesterday</td><td><span class="role-tag student"><i class="fa-regular fa-clock"></i> Pending</span></td></tr>
+          <tr><td>Nurul Ain</td><td>CS301</td><td>Assignment 2</td><td>Yesterday</td><td><span class="role-tag student"><i class="fa-regular fa-clock"></i> Pending</span></td></tr>
+          <tr><td>Lee Wei Ren</td><td>IS204</td><td>Lab Report 3</td><td>2 days ago</td><td><span class="role-tag lecturer"><i class="fa-solid fa-check"></i> Graded</span></td></tr>
+          <tr><td>Priya Singh</td><td>IS204</td><td>Lab Report 3</td><td>3 days ago</td><td><span class="role-tag lecturer"><i class="fa-solid fa-check"></i> Graded</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-shield-halved"></i> MFA Status</div>
+        <div class="mfa-status"><div class="mfa-status-icon"><i class="fa-solid fa-check"></i></div><div><div class="mfa-status-text">Verified via Authenticator</div><div class="mfa-status-sub">Microsoft Authenticator &middot; TOTP verified</div></div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-clipboard-list"></i> Session Info</div>
+        <div class="session-info">
+          <div><span>User ID</span><span class="session-val">LEC-20240015</span></div>
+          <div><span>Role</span><span class="session-val">LECTURER</span></div>
+          <div><span>Auth Level</span><span class="session-val">MFA (Lvl 2)</span></div>
+          <div><span>IP Address</span><span class="session-val">192.168.1.210</span></div>
+          <div><span>Login</span><span class="session-val" id="login-time"></span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-folder-lock"></i> ACL &mdash; Folder Access</div>
+        <ul class="perm-list">
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Course_Materials <small>(Modify)</small></li>
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Student_Records <small>(Read)</small></li>
+          <li class="perm-item deny"><div class="perm-icon"><i class="fa-solid fa-xmark"></i></div>Admin_Config <small>(No Access)</small></li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-clock-rotate-left"></i> Activity Log</div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Logged in with MFA (TOTP)</div><div class="activity-time" id="log-time"></div></div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Uploaded CS301 Week 8 slides</div><div class="activity-time">Yesterday 16:30</div></div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Posted grades for IS204 Lab 3</div><div class="activity-time">2 days ago 11:00</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const t=new Date().toTimeString().slice(0,8);document.getElementById("login-time").textContent=t;document.getElementById("log-time").textContent=t+" today";</script>
+</body></html>

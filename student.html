@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Imperial University - Student Dashboard</title>
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard">
+<nav class="dash-nav">
+  <div class="dash-nav-logo"><img src="logo.png" alt="" onerror="this.style.display=none">Imperial <span>University</span></div>
+  <div class="dash-role-badge"><i class="fa-solid fa-graduation-cap"></i> Student</div>
+  <div class="dash-user"><div class="dash-avatar">STU</div>Student (student@imperial.com)</div>
+  <a href="index.html" class="btn-nav"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</nav>
+<div class="role-strip student"><i class="fa-solid fa-graduation-cap"></i> Authenticated as: STUDENT ROLE - Limited access enforced by RBAC</div>
+<div class="dash-content fadeIn">
+  <div class="dash-greeting">Good morning, Student</div>
+  <div class="dash-date"><i class="fa-regular fa-calendar"></i> Tuesday, 3 March 2026 &nbsp;&#183;&nbsp; <i class="fa-solid fa-shield-halved"></i> Session secured with MFA</div>
+  <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Your Overview</div>
+  <div class="stats-row">
+    <div class="stat-card blue"><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div><div class="stat-number">4</div><div class="stat-label">Enrolled Courses</div></div>
+    <div class="stat-card gold"><div class="stat-icon"><i class="fa-solid fa-file-pen"></i></div><div class="stat-number">2</div><div class="stat-label">Pending Assignments</div></div>
+    <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="stat-number">87%</div><div class="stat-label">Attendance Rate</div></div>
+    <div class="stat-card red"><div class="stat-icon"><i class="fa-solid fa-star-half-stroke"></i></div><div class="stat-number">3.2</div><div class="stat-label">Current GPA</div></div>
+  </div>
+  <div class="main-grid">
+    <div>
+      <div class="section-title"><i class="fa-solid fa-lock"></i> Your Access Permissions (RBAC)</div>
+      <div class="access-denied-banner">
+        <div class="ad-icon"><i class="fa-solid fa-ban"></i></div>
+        <div><div class="ad-title">Restricted Area Notice</div><div class="ad-msg">Administrative functions and grade editing are not accessible with the Student role. Access attempts are logged.</div></div>
+      </div>
+      <div class="action-grid">
+        <div class="action-card"><div class="action-icon blue"><i class="fa-solid fa-book-open"></i></div><div class="action-title">View Courses</div><div class="action-desc">Browse enrolled modules</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card"><div class="action-icon green"><i class="fa-solid fa-upload"></i></div><div class="action-title">Submit Assignment</div><div class="action-desc">Upload coursework for review</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card"><div class="action-icon gold"><i class="fa-solid fa-chart-bar"></i></div><div class="action-title">View Own Grades</div><div class="action-desc">See your academic results</div><span class="action-badge badge-allowed"><i class="fa-solid fa-check"></i> Allowed</span></div>
+        <div class="action-card disabled"><div class="action-icon grey"><i class="fa-solid fa-pen-to-square"></i></div><div class="action-title">Edit Grades</div><div class="action-desc">Modify student grade records</div><span class="action-badge badge-denied"><i class="fa-solid fa-xmark"></i> Access Denied</span></div>
+        <div class="action-card disabled"><div class="action-icon grey"><i class="fa-solid fa-users-gear"></i></div><div class="action-title">Manage Users</div><div class="action-desc">Add or remove accounts</div><span class="action-badge badge-denied"><i class="fa-solid fa-xmark"></i> Access Denied</span></div>
+        <div class="action-card disabled"><div class="action-icon grey"><i class="fa-solid fa-gear"></i></div><div class="action-title">System Settings</div><div class="action-desc">Configure security settings</div><span class="action-badge badge-denied"><i class="fa-solid fa-xmark"></i> Access Denied</span></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-table-list"></i> RBAC Role Comparison</div>
+      <div class="permission-card">
+        <table class="rbac-table">
+          <tr><th>Permission</th><th>Student</th><th>Lecturer</th><th>Admin</th></tr>
+          <tr><td>View Courses</td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td></tr>
+          <tr><td>Submit Assignment</td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td></tr>
+          <tr><td>Upload Materials</td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td></tr>
+          <tr><td>Edit Grades</td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td></tr>
+          <tr><td>Manage Users</td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td></tr>
+          <tr><td>System Config</td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell n"><i class="fa-solid fa-xmark"></i> No</span></td><td><span class="rbac-cell y"><i class="fa-solid fa-check"></i> Yes</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-shield-halved"></i> MFA Status</div>
+        <div class="mfa-status"><div class="mfa-status-icon"><i class="fa-solid fa-check"></i></div><div><div class="mfa-status-text">Verified via Authenticator</div><div class="mfa-status-sub">Microsoft Authenticator &middot; TOTP verified</div></div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-clipboard-list"></i> Session Info</div>
+        <div class="session-info">
+          <div><span>User ID</span><span class="session-val">STU-STUDENT01</span></div>
+          <div><span>Role</span><span class="session-val">STUDENT</span></div>
+          <div><span>Auth Level</span><span class="session-val">MFA (Lvl 2)</span></div>
+          <div><span>IP Address</span><span class="session-val">192.168.1.105</span></div>
+          <div><span>Login</span><span class="session-val" id="login-time"></span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-folder-lock"></i> ACL - Folder Access</div>
+        <ul class="perm-list">
+          <li class="perm-item allow"><div class="perm-icon"><i class="fa-solid fa-check"></i></div>Course_Materials <small>(Read)</small></li>
+          <li class="perm-item deny"><div class="perm-icon"><i class="fa-solid fa-xmark"></i></div>Student_Records <small>(No Access)</small></li>
+          <li class="perm-item deny"><div class="perm-icon"><i class="fa-solid fa-xmark"></i></div>Admin_Config <small>(No Access)</small></li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title"><i class="fa-solid fa-clock-rotate-left"></i> Activity Log</div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Logged in with MFA (TOTP)</div><div class="activity-time" id="log-time"></div></div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Submitted CS301 Assignment 2</div><div class="activity-time">Yesterday 14:22</div></div></div>
+          <div class="activity-item"><div class="activity-dot"></div><div><div class="activity-text">Accessed IS204 course materials</div><div class="activity-time">Yesterday 10:05</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const t=new Date().toTimeString().slice(0,8);document.getElementById("login-time").textContent=t;document.getElementById("log-time").textContent=t+" today";</script>
+</body></html>

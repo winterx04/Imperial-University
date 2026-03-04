@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial University — MFA</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--cream); padding:30px; }
+  .mfa-card { background:white; border-radius:16px; padding:50px 44px; width:100%; max-width:480px; box-shadow:0 20px 60px rgba(0,0,0,0.1); text-align:center; position:relative; overflow:hidden; }
+  .mfa-card::before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy)); }
+  .mfa-logo { width:72px; height:72px; background:linear-gradient(135deg,var(--navy),#1a2f5e); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; color:var(--gold); font-size:28px; box-shadow:0 6px 24px rgba(10,22,40,0.2); }
+  .mfa-title { font-family:"Playfair Display",serif; font-size:24px; color:var(--navy); margin-bottom:8px; }
+  .mfa-subtitle { color:var(--text-muted); font-size:14px; margin-bottom:24px; line-height:1.5; }
+  .otp-inputs { display:flex; gap:10px; justify-content:center; margin-bottom:20px; }
+  .otp-input { width:46px; height:54px; border:2px solid var(--border); border-radius:8px; text-align:center; font-family:"DM Mono",monospace; font-size:22px; font-weight:500; color:var(--navy); outline:none; transition:all 0.2s; }
+  .otp-input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(10,22,40,0.1); }
+  .btn-verify { width:100%; padding:14px; background:var(--navy); color:white; border:none; border-radius:8px; font-family:"DM Sans",sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-verify:hover { background:#1a2f5e; transform:translateY(-1px); }
+  .timer-bar { width:100%; height:3px; background:var(--border); border-radius:2px; margin-top:8px; overflow:hidden; }
+  .timer-fill { height:100%; background:var(--gold); border-radius:2px; transition:width 0.1s linear; }
+  .otp-error { display:none; background:rgba(192,57,43,0.1); border:1px solid rgba(192,57,43,0.3); border-radius:8px; padding:10px 14px; font-size:13px; color:#8b2b22; margin-bottom:16px; display:none; align-items:center; gap:8px; }
+  .text-btn { background:none; border:none; color:var(--text-muted); font-size:12px; cursor:pointer; margin-top:14px; text-decoration:underline; font-family:"DM Sans",sans-serif; display:inline-flex; align-items:center; gap:5px; }
+  .alert-info { display:flex; align-items:flex-start; gap:10px; background:rgba(30,77,140,0.08); border:1px solid rgba(30,77,140,0.2); border-radius:8px; padding:12px 14px; font-size:13px; color:#1e4d8c; margin-bottom:20px; text-align:left; }
+  .secret-box { font-family:"DM Mono",monospace; font-size:14px; background:#f0ede8; border:1px solid var(--border); border-radius:8px; padding:10px 14px; letter-spacing:2px; color:var(--navy); text-align:center; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="mfa-card">
+
+  <div id="step1">
+    <div class="mfa-logo"><i class="fa-solid fa-qrcode"></i></div>
+    <div class="mfa-title">Set Up Authenticator</div>
+    <div class="mfa-subtitle">Scan this QR code with <strong>Microsoft Authenticator</strong>. You only need to do this once.</div>
+    <div style="background:#fff;border-radius:12px;padding:16px;display:inline-block;margin:0 auto 16px;border:2px solid var(--border);">
+      <div id="qrcode-div"></div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:5px;">
+        <i class="fa-solid fa-keyboard" style="font-size:10px;"></i> Or enter key manually
+      </div>
+      <div class="secret-box" id="secret-display"></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:5px;">
+        <i class="fa-solid fa-user" style="font-size:10px;"></i> Imperial University
+      </div>
+    </div>
+    <div class="alert-info">
+      <i class="fa-brands fa-microsoft" style="font-size:16px;flex-shrink:0;margin-top:1px;"></i>
+      <span>Open <strong>Microsoft Authenticator</strong> &rarr; tap <strong>+</strong> &rarr; <strong>Other account</strong> &rarr; scan QR above</span>
+    </div>
+    <button class="btn-verify" onclick="goStep2()">
+      <i class="fa-solid fa-check"></i> I&apos;ve scanned it &mdash; Continue
+    </button>
+    <br>
+    <button class="text-btn" onclick="window.location.href='index.html'">
+      <i class="fa-solid fa-arrow-left"></i> Back to Login
+    </button>
+  </div>
+
+  <div id="step2" style="display:none;">
+    <div class="mfa-logo"><i class="fa-solid fa-mobile-screen-button"></i></div>
+    <div class="mfa-title">Enter Your Code</div>
+    <div class="mfa-subtitle">Open <strong>Microsoft Authenticator</strong> and enter the 6-digit code for <em>Imperial University</em>.</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:6px;">
+      <i class="fa-solid fa-hashtag" style="font-size:11px;"></i> Enter the 6-digit code from your app
+    </div>
+    <div class="otp-inputs">
+      <input class="otp-input" maxlength="1" id="o1" oninput="nxt(this,'o2')" inputmode="numeric">
+      <input class="otp-input" maxlength="1" id="o2" oninput="nxt(this,'o3')" inputmode="numeric">
+      <input class="otp-input" maxlength="1" id="o3" oninput="nxt(this,'o4')" inputmode="numeric">
+      <input class="otp-input" maxlength="1" id="o4" oninput="nxt(this,'o5')" inputmode="numeric">
+      <input class="otp-input" maxlength="1" id="o5" oninput="nxt(this,'o6')" inputmode="numeric">
+      <input class="otp-input" maxlength="1" id="o6" oninput="last()" inputmode="numeric">
+    </div>
+    <div class="otp-error" id="otp-error" style="display:none;">
+      <i class="fa-solid fa-circle-xmark"></i> Incorrect code. Please check your app and try again.
+    </div>
+    <button class="btn-verify" onclick="verifyTOTP()">
+      <i class="fa-solid fa-shield-check"></i> Verify &amp; Sign In
+    </button>
+    <div style="color:var(--text-muted);font-size:12px;margin-top:16px;">
+      <i class="fa-regular fa-clock" style="font-size:11px;"></i>
+      Code refreshes in <span id="timer-text">30s</span>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+    <button class="text-btn" onclick="goStep1()">
+      <i class="fa-solid fa-rotate-left"></i> Re-scan QR code
+    </button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const SECRET = "JBSWY3DPEHPK3PXP";
+  let timerInterval;
+  function base32Decode(s) {
+    const a="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits=0,val=0; const out=[];
+    for(const c of s.toUpperCase().replace(/=+$/,"")){const i=a.indexOf(c);if(i<0)continue;val=(val<<5)|i;bits+=5;if(bits>=8){bits-=8;out.push((val>>bits)&0xff);}}
+    return new Uint8Array(out);
+  }
+  async function computeTOTP(step){
+    const k=base32Decode(SECRET),c=Math.floor(Date.now()/1000/30)+(step||0),m=new ArrayBuffer(8),v=new DataView(m);
+    v.setUint32(4,c,false);
+    const key=await crypto.subtle.importKey("raw",k,{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+    const sig=await crypto.subtle.sign("HMAC",key,m),a=new Uint8Array(sig),o=a[19]&0x0f;
+    return String(((a[o]&0x7f)<<24|a[o+1]<<16|a[o+2]<<8|a[o+3])%1000000).padStart(6,"0");
+  }
+  function generateQR(){
+    const uri="otpauth://totp/Imperial%20University:b2200755%40imperial.com?secret="+SECRET+"&issuer=Imperial%20University&algorithm=SHA1&digits=6&period=30";
+    new QRCode(document.getElementById("qrcode-div"),{text:uri,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});
+    let f=""; for(let i=0;i<SECRET.length;i+=4)f+=SECRET.slice(i,i+4)+" ";
+    document.getElementById("secret-display").textContent=f.trim();
+  }
+  function startTimer(){
+    clearInterval(timerInterval);
+    const tick=()=>{const r=30-(Math.floor(Date.now()/1000)%30);const e=document.getElementById("timer-text"),f=document.getElementById("timer-fill");if(e)e.textContent=r+"s";if(f)f.style.width=(r/30*100)+"%";};
+    tick(); timerInterval=setInterval(tick,1000);
+  }
+  function goStep2(){document.getElementById("step1").style.display="none";document.getElementById("step2").style.display="block";document.getElementById("o1").focus();startTimer();}
+  function goStep1(){document.getElementById("step2").style.display="none";document.getElementById("step1").style.display="block";clearInterval(timerInterval);}
+  function nxt(el,id){el.value=el.value.replace(/\D/g,"");if(el.value.length===1)document.getElementById(id)?.focus();}
+  function last(){document.getElementById("o6").value=document.getElementById("o6").value.replace(/\D/g,"");const v=["o1","o2","o3","o4","o5","o6"].map(id=>document.getElementById(id).value).join("");if(v.length===6)setTimeout(verifyTOTP,200);}
+  async function verifyTOTP(){
+    const entered=["o1","o2","o3","o4","o5","o6"].map(id=>document.getElementById(id).value).join("");
+    if(entered.length<6){alert("Enter all 6 digits.");return;}
+    const checks=await Promise.all([-1,0,1].map(s=>computeTOTP(s)));
+    const err=document.getElementById("otp-error");
+    if(checks.includes(entered)){
+      clearInterval(timerInterval);
+      const role=sessionStorage.getItem("role")||"student";
+      const map={student:"student.html",lecturer:"lecturer.html",admin:"admin.html"};
+      window.location.href=map[role];
+    } else {
+      err.style.display="flex";
+      ["o1","o2","o3","o4","o5","o6"].forEach(id=>{document.getElementById(id).value="";});
+      document.getElementById("o1").focus();
+    }
+  }
+  generateQR();
+</script>
+</body>
+</html>

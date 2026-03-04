@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial University — Login</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body { display:flex; align-items:stretch; min-height:100vh; }
+
+  /* ── VIDEO BG ── */
+  .login-left {
+    flex:1; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; padding:60px;
+  }
+  .vid-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .vid-overlay {
+    position:absolute; inset:0; z-index:1;
+    background:linear-gradient(160deg, rgba(10,22,40,0.88) 0%, rgba(26,47,94,0.82) 50%, rgba(13,32,64,0.90) 100%);
+  }
+  .login-left::before { content:""; position:absolute; width:600px; height:600px; border-radius:50%; border:1px solid rgba(201,168,76,0.15); top:-200px; left:-200px; animation:rotateSlow 30s linear infinite; z-index:2; }
+  .login-left::after  { content:""; position:absolute; width:400px; height:400px; border-radius:50%; border:1px solid rgba(201,168,76,0.1); bottom:-150px; right:-150px; animation:rotateSlow 20s linear infinite reverse; z-index:2; }
+  @keyframes rotateSlow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  .left-content { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; }
+  .uni-logo-img {
+    width:110px; height:110px; object-fit:contain; margin-bottom:22px;
+    filter:drop-shadow(0 0 30px rgba(201,168,76,0.4));
+    animation:pulse 3s ease-in-out infinite;
+  }
+  .logo-fallback {
+    width:110px; height:110px; background:linear-gradient(135deg,var(--gold),var(--gold2));
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:42px; color:var(--navy); margin-bottom:22px;
+    box-shadow:0 0 40px rgba(201,168,76,0.35); animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{filter:drop-shadow(0 0 30px rgba(201,168,76,0.4))} 50%{filter:drop-shadow(0 0 50px rgba(201,168,76,0.7))} }
+  .uni-name { font-family:"Playfair Display",serif; font-size:42px; font-weight:900; color:#fff; text-align:center; line-height:1.1; letter-spacing:-1px; }
+  .uni-name span { color:var(--gold); }
+  .uni-tagline { color:rgba(255,255,255,0.5); font-size:13px; letter-spacing:3px; text-transform:uppercase; margin-top:12px; }
+  .security-badges { display:flex; gap:12px; margin-top:50px; flex-wrap:wrap; justify-content:center; }
+  .badge { background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.25); border-radius:8px; padding:10px 16px; font-size:12px; color:rgba(255,255,255,0.75); display:flex; align-items:center; gap:8px; }
+  .badge i { color:var(--gold); font-size:11px; }
+
+  /* ── FORM PANEL ── */
+  .login-right { width:480px; background:var(--cream); display:flex; flex-direction:column; justify-content:center; padding:60px 50px; }
+  .login-title { font-family:"Playfair Display",serif; font-size:28px; color:var(--navy); margin-bottom:6px; }
+  .login-subtitle { color:var(--text-muted); font-size:14px; margin-bottom:36px; }
+  .form-group { margin-bottom:20px; }
+  .form-label { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--navy); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+  .form-label i { font-size:11px; color:var(--text-muted); }
+  .input-wrap { position:relative; }
+  .input-ico { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:14px; pointer-events:none; }
+  .form-input { width:100%; padding:14px 16px 14px 42px; border:1.5px solid var(--border); border-radius:8px; font-family:"DM Sans",sans-serif; font-size:15px; background:white; color:var(--text-dark); transition:border-color 0.2s,box-shadow 0.2s; outline:none; }
+  .form-input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(10,22,40,0.08); }
+  .role-options { display:flex; gap:10px; margin-top:8px; }
+  .role-option { flex:1; padding:12px 8px; border:1.5px solid var(--border); border-radius:8px; text-align:center; cursor:pointer; font-size:13px; font-weight:500; color:var(--text-muted); background:white; transition:all 0.2s; user-select:none; }
+  .role-option:hover { border-color:var(--navy); color:var(--navy); }
+  .role-option.selected { border-color:var(--navy); background:var(--navy); color:white; }
+  .role-option i { font-size:18px; display:block; margin-bottom:5px; }
+  .btn-login { width:100%; padding:15px; background:var(--navy); color:white; border:none; border-radius:8px; font-family:"DM Sans",sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; letter-spacing:0.5px; margin-top:4px; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-login:hover { background:#1a2f5e; transform:translateY(-1px); box-shadow:0 4px 16px rgba(10,22,40,0.25); }
+  .security-note { display:flex; align-items:center; gap:8px; margin-top:20px; font-size:12px; color:var(--text-muted); padding:12px; background:rgba(10,22,40,0.04); border-radius:6px; }
+  .security-note i { color:var(--navy); flex-shrink:0; }
+
+  @media(max-width:800px){ body{flex-direction:column;} .login-left{padding:40px 30px;min-height:220px;} .login-right{width:100%;padding:40px 30px;} }
+</style>
+</head>
+<body>
+
+<div class="login-left">
+  <!-- Video background — replace src with your own video file e.g. "campus.mp4" -->
+  <video class="vid-bg" autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <div class="vid-overlay"></div>
+
+  <div class="left-content">
+    <!-- Replace logo.png with your actual university logo file in the same folder -->
+    <img src="logo.png" alt="Imperial University" class="uni-logo-img"
+         onerror="this.style.display='none';document.getElementById('logo-fb').style.display='flex';">
+    <div class="logo-fallback" id="logo-fb" style="display:none;">
+      <i class="fa-solid fa-landmark" style="font-size:40px;color:var(--navy);"></i>
+    </div>
+
+    <div class="uni-name">Imperial<br><span>University</span></div>
+    <div class="uni-tagline">Inspire. Innovate. Impact</div>
+
+    <div class="security-badges">
+      <div class="badge"><i class="fa-solid fa-school"></i> Academic Portal</div>
+    </div>
+  </div>
+</div>
+
+<div class="login-right">
+  <div class="login-title">Welcome back</div>
+  <div class="login-subtitle">Sign in to your secure university portal</div>
+
+  <div class="form-group">
+    <label class="form-label"><i class="fa-regular fa-envelope"></i> University ID / Email</label>
+    <div class="input-wrap">
+      <i class="fa-regular fa-envelope input-ico"></i>
+      <input class="form-input" type="text" id="login-email" value="student@imperial.com">
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label"><i class="fa-solid fa-key"></i> Password</label>
+    <div class="input-wrap">
+      <i class="fa-solid fa-key input-ico"></i>
+      <input class="form-input" type="password" value="password123">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label"><i class="fa-solid fa-id-badge"></i> Login as</label>
+    <div class="role-options">
+      <div class="role-option selected" onclick="selectRole(this,'student')">
+        <i class="fa-solid fa-graduation-cap"></i>Student
+      </div>
+      <div class="role-option" onclick="selectRole(this,'lecturer')">
+        <i class="fa-solid fa-chalkboard-user"></i>Lecturer
+      </div>
+      <div class="role-option" onclick="selectRole(this,'admin')">
+        <i class="fa-solid fa-shield-halved"></i>Admin
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-login" onclick="doLogin()">
+    <i class="fa-solid fa-arrow-right-to-bracket"></i> Proceed to MFA Verification
+  </button>
+  <div class="security-note">
+    <i class="fa-solid fa-lock"></i>
+    This portal uses Multi-Factor Authentication. You will be prompted to verify your identity after login.
+  </div>
+</div>
+
+<script>
+  let selectedRole = "student";
+  function selectRole(el, role) {
+    document.querySelectorAll(".role-option").forEach(o => o.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedRole = role;
+    const em = { student:"student@imperial.com", lecturer:"lecturer@imperial.com", admin:"admin@imperial.com" };
+    document.getElementById("login-email").value = em[role];
+  }
+  function doLogin() {
+    sessionStorage.setItem("role", selectedRole);
+    window.location.href = "mfa.html";
+  }
+</script>
+</body>
+</html>
